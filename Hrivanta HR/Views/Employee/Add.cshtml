@@ -1,0 +1,98 @@
+﻿@model HrivantaHR.Models.Employee.EmployeeModel
+
+@{
+    ViewData["Title"] = "Add Employee";
+}
+
+<div class="card employee-card shadow-lg border-0">
+
+    <div class="card-header employee-header">
+
+        <div>
+            <h2>Add New Employee</h2>
+            <p>Create employee profile</p>
+        </div>
+
+    </div>
+
+    <div class="card-body p-4">
+
+        <form asp-action="Add" method="post">
+
+            <div class="row">
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="EmployeeCode" class="form-label"></label>
+                    <input asp-for="EmployeeCode" class="form-control" placeholder="EMP001" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" placeholder="John" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" placeholder="Doe" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="john@email.com" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="Mobile" class="form-label"></label>
+                    <input asp-for="Mobile" class="form-control" placeholder="9876543210" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="Department" class="form-label"></label>
+                    <input asp-for="Department" class="form-control" placeholder="IT" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="Designation" class="form-label"></label>
+                    <input asp-for="Designation" class="form-control" placeholder="Software Engineer" />
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <label asp-for="JoiningDate" class="form-label"></label>
+                    <input asp-for="JoiningDate" type="date" class="form-control" />
+                </div>
+
+                <div class="col-12">
+
+                    <div class="form-check">
+
+                        <input asp-for="IsActive" class="form-check-input">
+
+                        <label asp-for="IsActive" class="form-check-label">
+                            Active Employee
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-end gap-3">
+
+                <a asp-action="Index" class="btn btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-save">
+                    Save Employee
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

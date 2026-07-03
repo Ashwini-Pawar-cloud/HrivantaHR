@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Dashboard</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h5>Total Employees</h5>
+            <h2>125</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h5>Departments</h5>
+            <h2>8</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h5>Today's Attendance</h5>
+            <h2>118</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h5>Pending Leaves</h5>
+            <h2>4</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-8">
+
+        <div class="dashboard-panel">
+
+            <h4>Recent Employees</h4>
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Department</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>John Smith</td>
+
+                        <td>IT</td>
+
+                        <td>Active</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Sarah</td>
+
+                        <td>HR</td>
+
+                        <td>Active</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="dashboard-panel">
+
+            <h4>Quick Actions</h4>
+
+            <a asp-controller="Employee"
+               asp-action="Add"
+               class="btn btn-primary w-100">
+                Add Employee
+            </a>
+
+            <button class="btn btn-success w-100 mb-2">
+                Add Department
+            </button>
+
+            <button class="btn btn-warning w-100">
+                Generate Report
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
