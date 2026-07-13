@@ -15,11 +15,11 @@
 
     </div>
 
-    <a asp-action="Add" class="btn btn-primary">
+    <a asp-action="Add" class="btn btn-save">
 
-        <i class="fa fa-plus"></i>
+        <i class="fas fa-user-plus me-2"></i>
 
-        Add Employee
+        Add New Employee
 
     </a>
 
@@ -28,72 +28,284 @@
 
     <div class="card-body">
 
-        <input type="text"
-               id="txtSearch"
-               class="form-control"
-               placeholder="Search employee..." />
+        <div class="row align-items-end">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Search Employee
+
+                </label>
+
+                <input type="text"
+                       id="txtSearch"
+                       class="form-control"
+                       placeholder="Search by Code, Name, Email..." />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+
+                    Department
+
+                </label>
+
+                <select class="form-select" id="departmentFilter">
+
+                    <option value="">All Departments</option>
+
+                    @foreach (var item in ViewBag.Departments)
+                    {
+                        <option value="@item.Text">
+
+                            @item.Text
+
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+
+                    Status
+
+                </label>
+
+                <select class="form-select" id="statusFilter">
+
+                    <option value="">All</option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+
+                </select>
+
+            </div>
+
+        </div>
 
     </div>
 
 </div>
 
-<table class="table table-hover align-middle">
+<table class="table table-hover align-middle" id="employeeTable">
 
-    <thead class="table-dark">
-
+    <thead>
         <tr>
-            <th>Code</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Department</th>
-            <th>Designation</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
+            <th class="align-middle">
+                Employee
+            </th>
+            <th class="align-middle text-center">
+                Department
+            </th>
 
+            <th class="align-middle text-center">
+                Designation
+            </th>
+
+            <th class="align-middle">
+                Email
+            </th>
+
+            <th class="align-middle text-center">
+                Status
+            </th>
+
+            <th class="align-middle text-center">
+                Actions
+            </th>
+        </tr>
     </thead>
 
     <tbody>
 
         @foreach (var employee in Model)
         {
+
             <tr>
 
-                <td>@employee.EmployeeCode</td>
-
-                <td>@employee.FirstName @employee.LastName</td>
-
-                <td>@employee.Email</td>
-
-                <td>@employee.Department</td>
-
-                <td>@employee.Designation</td>
-
-                <td>
-                    @(employee.IsActive ? "Active" : "Inactive")
-                </td>
                 <td>
 
-                    <a asp-action="Edit"
-                       asp-route-id="@employee.Id"
-                       class="btn btn-warning btn-sm">
+                    <div class="d-flex align-items-center">
 
-                        Edit
+                        @if (!string.IsNullOrEmpty(employee.Photo))
+                        {
+                            <div class="employee-photo me-3">
+                                <img src="~/images/employees/@employee.Photo" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="employee-avatar me-3">
+                                @employee.FirstName.Substring(0, 1)@employee.LastName.Substring(0, 1)
+                            </div>
+                        }
 
-                    </a>
+                        <div>
 
-                    <a asp-action="Delete"
-                       asp-route-id="@employee.Id"
-                       class="btn btn-danger btn-sm">
+                            <strong>
+                                @employee.FirstName @employee.LastName
+                            </strong>
 
-                        Delete
+                            <br />
 
-                    </a>
+                            <small class="text-secondary fw-semibold">
+                                @employee.EmployeeCode
+                            </small>
+
+                        </div>
+
+                    </div>
 
                 </td>
+
+
+                <td class="text-center department">
+
+                    @if (!string.IsNullOrEmpty(employee.Department))
+                    {
+                        <span class="badge bg-light text-dark border px-3 py-2">
+                            @employee.Department
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+
+                </td>
+
+                <td class="text-center designation">
+
+                    @if (!string.IsNullOrEmpty(employee.Designation))
+                    {
+                        @employee.Designation
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+
+                </td>
+
+                <td class="email">
+                    @employee.Email
+                </td>
+
+                <td class="status text-center">
+
+                    @if (employee.IsActive)
+                    {
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            Inactive
+                        </span>
+                    }
+
+                </td>
+
+
+                <td class="text-center">
+
+                    <div class="action-buttons justify-content-center">
+                        <a asp-action="Details"
+                           asp-route-id="@employee.Id"
+                           class="btn-action btn-view"
+                           title="View">
+
+                            <i class="fas fa-eye"></i>
+
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@employee.Id"
+                           class="btn-action btn-edit"
+                           title="Edit">
+
+                            <i class="fas fa-pen"></i>
+
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@employee.Id"
+                           class="btn-action btn-delete"
+                           title="Delete"
+                           onclick="return confirm('Delete this employee?');">
+
+                            <i class="fas fa-trash"></i>
+
+                        </a>
+
+                    </div>
+                   
+                </td>
+
             </tr>
         }
 
     </tbody>
 
 </table>
+
+@section Scripts {
+
+    <script>
+
+        function filterEmployees(){
+
+            var search=$("#txtSearch").val().toLowerCase();
+
+            var department=$("#departmentFilter").val();
+
+
+            var status=$("#statusFilter").val();
+
+            $("#employeeTable tbody tr").each(function(){
+
+                var row=$(this);
+
+                var text=row.text().toLowerCase();
+
+                var dept=row.find(".department").text().trim();
+
+
+                var stat=row.find(".status").text().trim();
+
+                var show=true;
+
+                if(search && text.indexOf(search)==-1)
+                    show=false;
+
+                if(department && dept!=department)
+                    show=false;
+
+                if(status && stat!=status)
+                    show=false;
+
+                row.toggle(show);
+
+            });
+
+        }
+
+        $("#txtSearch").keyup(filterEmployees);
+
+        $("#departmentFilter").change(filterEmployees);
+
+        $("#statusFilter").change(filterEmployees);
+
+    </script>
+
+
+}

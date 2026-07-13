@@ -1,0 +1,145 @@
+﻿@model HrivantaHR.Models.Attendance.AttendanceModel
+
+@{
+    ViewData["Title"] = "Mark Attendance";
+}
+
+<div class="card employee-card">
+
+    <div class="employee-header">
+
+        <h2>
+
+            <i class="fas fa-calendar-check me-2"></i>
+
+            Mark Attendance
+
+        </h2>
+
+        <p>Add employee attendance record</p>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Add" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Employee
+                    </label>
+
+                    <select asp-for="EmployeeId"
+                            class="form-select"
+                            asp-items="ViewBag.Employees">
+
+                        <option value="">Select Employee</option>
+
+                    </select>
+                    <span asp-validation-for="EmployeeId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Attendance Date
+                    </label>
+
+                    <input asp-for="AttendanceDate"
+                           type="date"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Check In
+                    </label>
+
+                    <input asp-for="CheckIn"
+                           type="time"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Check Out
+                    </label>
+
+                    <input asp-for="CheckOut"
+                           type="time"
+                           class="form-control" />
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Status
+                    </label>
+
+                    <select asp-for="Status"
+                            class="form-select">
+
+                        <option>Present</option>
+
+                        <option>Absent</option>
+
+                        <option>Leave</option>
+
+                        <option>Half Day</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-12 mb-4">
+
+                    <label class="form-label">
+                        Remarks
+                    </label>
+
+<textarea asp-for="Remarks"
+          class="form-control"
+          rows="4">
+
+</textarea>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="text-end">
+
+                <a asp-action="Index"
+                   class="btn btn-cancel">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-save">
+
+                    <i class="fas fa-save me-2"></i>
+
+                    Save Attendance
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

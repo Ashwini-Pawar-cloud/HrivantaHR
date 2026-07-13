@@ -14,12 +14,17 @@
 
         public string Mobile { get; set; } = "";
 
-        public string Department { get; set; } = "";
+        public string Department { get; set; } = string.Empty;
 
+        public int? DepartmentId { get; set; }
         public string Designation { get; set; } = "";
+        public int? DesignationId { get; set; }
 
         public DateTime JoiningDate { get; set; }
 
         public bool IsActive { get; set; }
+        public string? Photo { get; set; }
+
+        public IFormFile? PhotoFile { get; set; }
     }
 }

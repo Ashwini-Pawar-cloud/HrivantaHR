@@ -1,0 +1,132 @@
+﻿@model List<HrivantaHR.Models.EmployeeType.EmployeeTypeModel>
+
+@{
+    ViewData["Title"] = "Employee Types";
+}
+
+<div class="page-header">
+
+    <div>
+        <h2>Employee Types</h2>
+        <p class="text-muted">
+            Manage employee types
+        </p>
+    </div>
+
+    <a asp-action="Add" class="btn btn-primary">
+
+        <i class="fas fa-plus"></i>
+
+        Add Employee Type
+
+    </a>
+
+</div>
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <input id="txtSearchEmployeeType"
+               class="form-control"
+               placeholder="Search employee type..." />
+
+    </div>
+
+</div>
+<div class="card">
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th width="160">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.EmployeeTypeCode</td>
+
+                        <td>@item.EmployeeTypeName</td>
+
+                        <td>
+
+                            @if (string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <span class="text-muted">--</span>
+                            }
+                            else
+                            {
+                                @item.Description
+                            }
+
+                        </td>
+
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge rounded-pill bg-success px-3 py-2">
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Inactive
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex gap-2 justify-content-center">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.EmployeeTypeId"
+                                   class="btn-action btn-edit"
+                                   data-bs-toggle="tooltip"
+                                   title="Edit">
+
+                                    <i class="fas fa-pen"></i>
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.EmployeeTypeId"
+                                   class="btn-action btn-delete"
+                                   data-bs-toggle="tooltip"
+                                   title="Delete"
+                                   onclick="return confirm('Delete this Employee Type?')">
+
+                                    <i class="fas fa-trash"></i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

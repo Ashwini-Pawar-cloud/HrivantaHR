@@ -1,6 +1,10 @@
 using Hrivanta_HR.Services.Common;
 using HrivantaHR.Services.Account;
+using HrivantaHR.Services.Attendance;
+using HrivantaHR.Services.Department;
+using HrivantaHR.Services.Designation;
 using HrivantaHR.Services.Employee;
+using HrivantaHR.Services.EmployeeType;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +13,10 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddScoped<LoginService>();
 builder.Services.AddScoped<EmployeeService>();
+builder.Services.AddScoped<DepartmentService>();
+builder.Services.AddScoped<DesignationService>();
+builder.Services.AddScoped<EmployeeTypeService>();
+builder.Services.AddScoped<AttendanceService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

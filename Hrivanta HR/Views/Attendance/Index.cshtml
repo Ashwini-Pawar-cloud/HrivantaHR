@@ -1,0 +1,319 @@
+﻿@model List<HrivantaHR.Models.Attendance.AttendanceModel>
+
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<div class="page-header">
+    <div>
+        <h2>Attendance Management</h2>
+        <p class="text-muted">Manage employee attendance records</p>
+    </div>
+
+    <a asp-action="Add" class="btn btn-save">
+        <i class="fas fa-plus me-2"></i>
+        Mark Attendance
+    </a>
+</div>
+
+<!-- Summary Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center">
+            <h6 class="text-muted">Present Today</h6>
+            <h2 class="text-success">@Model.Count(x => x.Status == "Present")</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center">
+            <h6 class="text-muted">Absent</h6>
+            <h2 class="text-danger">@Model.Count(x => x.Status == "Absent")</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center">
+            <h6 class="text-muted">Late</h6>
+            <h2 class="text-warning">@Model.Count(x => x.Status == "Late")</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center">
+            <h6 class="text-muted">Leave</h6>
+            <h2 class="text-primary">@Model.Count(x => x.Status == "Leave")</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <label class="form-label">Search Employee</label>
+                <input type="text"
+                       id="txtSearch"
+                       class="form-control"
+                       placeholder="Search employee..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Attendance Date</label>
+                <input type="date"
+                       id="attendanceDate"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Status</label>
+
+                <select id="statusFilter"
+                        class="form-select">
+
+                    <option value="">All</option>
+                    <option>Present</option>
+                    <option>Absent</option>
+                    <option>Late</option>
+                    <option>Half Day</option>
+                    <option>Leave</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<table class="table table-hover align-middle" id="attendanceTable">
+
+    <thead>
+
+        <tr>
+
+            <th>Employee</th>
+
+            <th class="text-center">Date</th>
+
+            <th class="text-center">Check In</th>
+
+            <th class="text-center">Check Out</th>
+
+            <th class="text-center">Working Hours</th>
+
+            <th class="text-center">Status</th>
+
+            <th class="text-center">Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+
+                        <div>
+
+                            <strong>@item.EmployeeName</strong>
+
+                            <br />
+
+                            <small class="text-secondary fw-semibold">
+                                @item.EmployeeCode
+                            </small>
+
+                        </div>
+
+                    </td>
+
+                    <td class="text-center">
+                        @item.AttendanceDate.ToString("dd MMM yyyy")
+                    </td>
+
+                    <td class="text-center">
+                        @(item.CheckIn?.ToString(@"hh\:mm") ?? "-")
+                    </td>
+
+                    <td class="text-center">
+                        @(item.CheckOut?.ToString(@"hh\:mm") ?? "-")
+                    </td>
+
+                    <td class="text-center">
+                        @if (item.WorkingHours != null)
+                        {
+                            @($"{item.WorkingHours} hrs")
+                        }
+                        else
+                        {
+                            @("-")
+                        }
+                    </td>
+
+                    <td class="text-center">
+
+                        @switch (item.Status)
+                        {
+                            case "Present":
+                                <span class="badge bg-success">Present</span>
+                                break;
+
+                            case "Absent":
+                                <span class="badge bg-danger">Absent</span>
+                                break;
+
+                            case "Late":
+                                <span class="badge bg-warning text-dark">Late</span>
+                                break;
+
+                            case "Leave":
+                                <span class="badge bg-primary">Leave</span>
+                                break;
+
+                            default:
+                                <span class="badge bg-secondary">Half Day</span>
+                                break;
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <div class="action-buttons justify-content-center">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn-action btn-view">
+
+                                <i class="fas fa-eye"></i>
+
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn-action btn-edit">
+
+                                <i class="fas fa-pen"></i>
+
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn-action btn-delete"
+                               onclick="return confirm('Delete attendance record?');">
+
+                                <i class="fas fa-trash"></i>
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+
+                <td colspan="7" class="text-center py-5">
+
+                    <i class="fas fa-calendar-times fa-3x text-secondary mb-3"></i>
+
+                    <h5>No attendance records found</h5>
+
+                    <p class="text-muted">
+                        Click <strong>Mark Attendance</strong> to create today's attendance.
+                    </p>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+@section Scripts {
+
+    <script>
+
+        function filterAttendance(){
+
+            var search=$("#txtSearch").val().toLowerCase();
+
+            var status=$("#statusFilter").val();
+
+            var date=$("#attendanceDate").val();
+
+            $("#attendanceTable tbody tr").each(function(){
+
+                var row=$(this);
+
+                var employee=row.find("td:eq(0)").text().toLowerCase();
+
+                var attendanceDate=row.find("td:eq(1)").text();
+
+                var attendanceStatus=row.find("td:eq(5)").text().trim();
+
+                var show=true;
+
+                if(search &&
+                    employee.indexOf(search)==-1)
+                {
+                    show=false;
+                }
+
+                if(status &&
+                    attendanceStatus!=status)
+                {
+                    show=false;
+                }
+
+                if(date){
+
+                    var d=new Date(date);
+
+                    var day=("0"+d.getDate()).slice(-2);
+
+                    var month=d.toLocaleString('default',{month:'short'});
+
+                    var year=d.getFullYear();
+
+                    var formatted=day+" "+month+" "+year;
+
+                    if(attendanceDate!=formatted)
+                        show=false;
+                }
+
+                row.toggle(show);
+
+            });
+
+        }
+
+        $("#txtSearch").keyup(filterAttendance);
+
+        $("#statusFilter").change(filterAttendance);
+
+        $("#attendanceDate").change(filterAttendance);
+
+    </script>
+
+}

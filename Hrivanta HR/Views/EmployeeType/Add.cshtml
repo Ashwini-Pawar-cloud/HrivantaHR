@@ -1,0 +1,97 @@
+﻿@model HrivantaHR.Models.EmployeeType.EmployeeTypeModel
+
+@{
+    ViewData["Title"] = "Add Employee Type";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-secondary text-white">
+
+        <h3>Add Employee Type</h3>
+
+        <small>Create a new employee type</small>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Add" method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="EmployeeTypeCode" class="form-label"></label>
+
+                    <input asp-for="EmployeeTypeCode"
+                           class="form-control"
+                           placeholder="EMP" />
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="EmployeeTypeName" class="form-label"></label>
+
+                    <input asp-for="EmployeeTypeName"
+                           class="form-control"
+                           placeholder="Permanent" />
+
+                </div>
+
+                <div class="col-12 mb-3">
+
+                    <label asp-for="Description" class="form-label"></label>
+
+                    <textarea asp-for="Description"
+                              rows="3"
+                              class="form-control"></textarea>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="form-check">
+
+                        <input asp-for="IsActive"
+                               class="form-check-input" />
+
+                        <label asp-for="IsActive"
+                               class="form-check-label">
+
+                            Active Employee Type
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="text-end">
+
+                <a asp-action="Index"
+                   class="btn btn-cancel">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-save">
+
+                    Save Employee Type
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -17,50 +17,65 @@ body {
     position: fixed;
     left: 0;
     top: 0;
-    width: 240px;
+    width: 250px;
     height: 100vh;
-    background: #16213E;
-    color: white;
+    background: linear-gradient(180deg,#16213E,#0F3460);
+    color: #fff;
     overflow-y: auto;
+    box-shadow: 3px 0 15px rgba(0,0,0,.15);
 }
 
 .logo {
-    padding: 25px;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
 }
 
-    .logo h3 {
+    .logo img {
+        width: 70px;
+        margin-bottom: 12px;
+    }
+
+    .logo h2 {
         margin: 0;
+        font-size: 28px;
         font-weight: 700;
     }
 
-    .logo p {
-        margin: 6px 0 0;
-        font-size: 13px;
-        opacity: .75;
+    .logo small {
+        color: #cfd8dc;
     }
 
 .menu {
     list-style: none;
-    margin: 0;
     padding: 20px 0;
+    margin: 0;
 }
 
     .menu li {
-        margin: 3px 12px;
+        margin: 8px 15px;
     }
 
     .menu a {
-        display: block;
-        color: white;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
         text-decoration: none;
-        padding: 12px 18px;
-        border-radius: 10px;
+        padding: 13px 18px;
+        border-radius: 12px;
         transition: .25s;
+        font-size: 15px;
+        font-weight: 500;
     }
 
         .menu a:hover {
-            background: rgba(255,255,255,.08);
+            background: rgba(255,255,255,.12);
+            transform: translateX(4px);
+        }
+
+        .menu a.active {
+            background: #2563EB;
         }
 
 /* ===========================
@@ -72,23 +87,38 @@ body {
     min-height: 100vh;
 }
 
-/* ===========================
-        TOPBAR
-=========================== */
-
 .topbar {
-    background: white;
+    background: #fff;
     height: 75px;
-    padding: 0 35px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    align-items: center;
+    padding: 0 35px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
 }
 
-    .topbar input {
-        width: 260px;
+    .topbar h4 {
+        margin: 0;
+        font-weight: 700;
     }
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #2563EB;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
 
 /* ===========================
         CONTENT
@@ -183,16 +213,12 @@ body {
         FORM
 =========================== */
 
-.form-label {
-    font-weight: 600;
-    margin-bottom: 8px;
-}
 
 .form-control,
 .form-select {
     height: 48px;
     border-radius: 10px;
-    border: 1px solid #D6D9DD;
+    border: 1px solid #d7dce2;
 }
 
     .form-control:focus,
@@ -200,7 +226,6 @@ body {
         border-color: #6C757D;
         box-shadow: 0 0 0 .15rem rgba(108,117,125,.15);
     }
-
 /* ===========================
         BUTTONS
 =========================== */
@@ -287,6 +312,7 @@ body {
 
 .form-label {
     font-weight: 600;
+    margin-bottom: 8px;
     color: #444;
 }
 
@@ -329,3 +355,288 @@ body {
     .btn-danger:hover {
         background: #bb2d3b;
     }
+.employee-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #6C757D;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.table tbody tr {
+    transition: .25s;
+}
+
+    .table tbody tr:hover {
+        background: #F8F9FA;
+    }
+
+.badge {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.btn-view {
+    background: #EEF4FF;
+    color: #2563EB;
+}
+
+.btn-edit {
+    background: #FFF7E6;
+    color: #F59E0B;
+}
+
+.btn-delete {
+    background: #FDECEC;
+    color: #DC3545;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,.12);
+}
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    margin: auto;
+    border-radius: 50%;
+    background: #5F6670;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.detail-label {
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.detail-value {
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+
+    .table tbody tr:hover {
+        transform: scale(1.003);
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        background: #fafafa;
+    }
+.btn-action {
+    transition: .25s;
+}
+
+    .btn-action:hover {
+        transform: translateY(-2px) scale(1.08);
+    }
+thead th {
+    vertical-align: middle;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+#employeeTable tbody tr {
+    transition: all .25s ease;
+}
+
+    #employeeTable tbody tr:hover {
+        background: #f8fafc;
+    }
+.employee-photo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+    .employee-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }.department .badge {
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+/*==========================
+    Employee Details
+==========================*/
+
+.employee-photo-large {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid #ECECEC;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    height: 100%;
+}
+
+.info-title {
+    font-weight: 700;
+    color: #495057;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E9ECEF;
+}
+
+.detail-label {
+    width: 180px;
+    color: #6C757D;
+    font-weight: 600;
+}
+
+.detail-value {
+    color: #2F3542;
+    font-weight: 600;
+}
+
+.info-card table td {
+    padding: 12px 0;
+    vertical-align: middle;
+}
+
+.employee-header {
+    background: #80858D;
+    color: white;
+}
+
+    .employee-header h2 {
+        font-size: 42px;
+        font-weight: 700;
+    }
+
+    .employee-header p {
+        font-size: 20px;
+        opacity: .9;
+    }
+
+.badge {
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.btn-save,
+.btn-cancel {
+    min-width: 160px;
+}
+.info-card {
+    border: 1px solid #ECECEC;
+    border-radius: 14px;
+    padding: 25px;
+}
+.row.g-5 {
+    margin-top: 20px;
+}
+/* ========================================
+   ATTENDANCE
+======================================== */
+
+.status-present {
+    background: #198754;
+    color: #fff;
+}
+
+.status-absent {
+    background: #dc3545;
+    color: #fff;
+}
+
+.status-leave {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.status-halfday {
+    background: #ffc107;
+    color: #212529;
+}
+
+.attendance-info {
+    display: grid;
+    grid-template-columns: 170px auto;
+    row-gap: 18px;
+    column-gap: 20px;
+}
+
+    .attendance-info label {
+        color: #6c757d;
+        font-weight: 600;
+    }
+
+    .attendance-info span {
+        font-weight: 600;
+    }
+
+.attendance-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+/* Attendance Summary Cards */
+
+.dashboard-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    padding: 25px;
+    transition: .3s;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .dashboard-card h2 {
+        margin-top: 10px;
+        font-weight: 700;
+    }
+
+#attendanceTable tbody tr:hover {
+    background: #f8fafc;
+}

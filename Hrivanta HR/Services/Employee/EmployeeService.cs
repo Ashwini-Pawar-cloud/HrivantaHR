@@ -17,89 +17,149 @@ namespace HrivantaHR.Services.Employee
         {
             using var connection = _databaseService.CreateConnection();
 
-            string sql = @"SELECT
-                            id,
-                            employeecode AS EmployeeCode,
-                            firstname AS FirstName,
-                            lastname AS LastName,
-                            email,
-                            mobile,
-                            department,
-                            designation,
-                            joiningdate AS JoiningDate,
-                            isactive AS IsActive
-                           FROM employee";
+            string sql = @"
+SELECT
+
+e.id,
+
+e.employeecode AS EmployeeCode,
+
+e.firstname AS FirstName,
+
+e.lastname AS LastName,
+
+e.email,
+
+e.mobile,
+
+e.departmentid AS DepartmentId,
+
+d.DepartmentName AS Department,
+
+e.designationid AS DesignationId,
+
+dg.DesignationName AS Designation,
+
+e.joiningdate AS JoiningDate,
+
+e.isactive AS IsActive,
+e.photo AS Photo
+
+FROM employee e
+
+LEFT JOIN department d
+ON e.departmentid=d.DepartmentId
+
+LEFT JOIN designation dg
+ON e.designationid=dg.DesignationId
+
+ORDER BY e.firstname;
+";
 
             return connection.Query<EmployeeModel>(sql).ToList();
         }
+
         public int AddEmployee(EmployeeModel employee)
         {
             using var connection = _databaseService.CreateConnection();
 
-            string sql = @"INSERT INTO employee
-                   (
-                        employeecode,
-                        firstname,
-                        lastname,
-                        email,
-                        mobile,
-                        department,
-                        designation,
-                        joiningdate,
-                        isactive
-                   )
-                   VALUES
-                   (
-                        @EmployeeCode,
-                        @FirstName,
-                        @LastName,
-                        @Email,
-                        @Mobile,
-                        @Department,
-                        @Designation,
-                        @JoiningDate,
-                        @IsActive
-                   );";
+            string sql = @"
+INSERT INTO employee
+(
+    employeecode,
+    firstname,
+    lastname,
+    email,
+    mobile,
+    departmentid,
+    designationid,
+    joiningdate,
+    isactive,
+photo
+)
+VALUES
+(
+    @EmployeeCode,
+    @FirstName,
+    @LastName,
+    @Email,
+    @Mobile,
+    @DepartmentId,
+    @DesignationId,
+    @JoiningDate,
+    @IsActive,
+@photo
+);";
 
             return connection.Execute(sql, employee);
         }
+
         public EmployeeModel? GetEmployeeById(long id)
         {
             using var connection = _databaseService.CreateConnection();
 
-            string sql = @"SELECT
-                        id,
-                        employeecode,
-                        firstname,
-                        lastname,
-                        email,
-                        mobile,
-                        department,
-                        designation,
-                        isactive
-                   FROM employee
-                   WHERE id=@Id";
+            string sql = @"
+SELECT
+
+e.id,
+
+e.employeecode AS EmployeeCode,
+
+e.firstname AS FirstName,
+
+e.lastname AS LastName,
+
+e.email,
+
+e.mobile,
+
+e.departmentid AS DepartmentId,
+
+d.DepartmentName AS Department,
+
+e.designationid AS DesignationId,
+
+dg.DesignationName AS Designation,
+
+e.joiningdate AS JoiningDate,
+
+e.isactive AS IsActive,
+e.photo AS Photo
+
+FROM employee e
+
+LEFT JOIN department d
+ON e.departmentid=d.DepartmentId
+
+LEFT JOIN designation dg
+ON e.designationid=dg.DesignationId
+
+WHERE e.id=@Id;
+";
 
             return connection.QueryFirstOrDefault<EmployeeModel>(
                 sql,
                 new { Id = id });
         }
+
         public void UpdateEmployee(EmployeeModel model)
         {
             using var connection = _databaseService.CreateConnection();
 
             string sql = @"
-        UPDATE employee
-        SET
-            employeecode = @EmployeeCode,
-            firstname = @FirstName,
-            lastname = @LastName,
-            email = @Email,
-            mobile = @Mobile,
-            department = @Department,
-            designation = @Designation,
-            isactive = @IsActive
-        WHERE id = @Id;";
+UPDATE employee
+SET
+    employeecode = @EmployeeCode,
+    firstname = @FirstName,
+    lastname = @LastName,
+    email = @Email,
+    mobile = @Mobile,
+    departmentid = @DepartmentId,
+    designationid = @DesignationId,
+    joiningdate = @JoiningDate,
+    isactive = @IsActive,
+    photo = @Photo
+WHERE id = @Id;";
 
             connection.Execute(sql, model);
         }
@@ -107,9 +167,9 @@ namespace HrivantaHR.Services.Employee
         {
             using var connection = _databaseService.CreateConnection();
 
-            string sql = "DELETE FROM employee WHERE id=@Id";
-
-            connection.Execute(sql, new { Id = id });
+            connection.Execute(
+                "DELETE FROM employee WHERE id=@Id",
+                new { Id = id });
         }
     }
 }

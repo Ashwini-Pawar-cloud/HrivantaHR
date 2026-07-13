@@ -1,0 +1,94 @@
+﻿@model HrivantaHR.Models.Department.DepartmentModel
+
+@{
+    ViewData["Title"] = "Add Department";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-secondary text-white">
+
+        <h3>Add Department</h3>
+
+        <small>Create a new department</small>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Add" method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">Department Code</label>
+
+                    <input asp-for="DepartmentCode"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">Department Name</label>
+
+                    <input asp-for="DepartmentName"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-12 mb-3">
+
+                    <label class="form-label">Description</label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="form-check">
+
+                        <input asp-for="IsActive"
+                               class="form-check-input" />
+
+                        <label class="form-check-label">
+
+                            Active Department
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="text-end">
+
+                <a asp-action="Index"
+                   class="btn btn-cancel">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-save">
+
+                    Save Department
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

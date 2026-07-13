@@ -1,0 +1,119 @@
+﻿@model List<HrivantaHR.Models.Department.DepartmentModel>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-secondary text-white d-flex justify-content-between">
+
+        <div>
+
+            <h3>Departments</h3>
+
+            <small>Manage Departments</small>
+
+        </div>
+
+        <a asp-action="Add"
+           class="btn btn-light">
+
+            + Add Department
+
+        </a>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+
+            <input class="form-control"
+                   placeholder="Search Department..." />
+
+        </div>
+
+        <table class="table table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Code</th>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Status</th>
+
+                    <th width="180">
+
+                        Action
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.DepartmentCode</td>
+
+                        <td>@item.DepartmentName</td>
+
+                        <td>@item.Description</td>
+
+                        <td>
+
+                            @if (item.IsActive)
+                            {
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Inactive
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.DepartmentId"
+                               class="btn btn-warning btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.DepartmentId"
+                               class="btn btn-danger btn-sm">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

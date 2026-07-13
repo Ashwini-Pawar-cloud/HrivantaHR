@@ -1,0 +1,107 @@
+﻿@model List<HrivantaHR.Models.Designation.DesignationModel>
+
+@{
+    ViewData["Title"] = "Designation Management";
+}
+
+<div class="page-header">
+
+    <div>
+        <h2>Designation Management</h2>
+        <p class="text-muted mb-0">Manage employee designations</p>
+    </div>
+
+    <a asp-action="Add" class="btn btn-save">
+        + Add Designation
+    </a>
+
+</div>
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>Code</th>
+                    <th>Designation Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th width="180">Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.DesignationCode</td>
+
+                            <td>@item.DesignationName</td>
+
+                            <td>@item.Description</td>
+
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactive</span>
+                                }
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.DesignationId"
+                                   class="btn btn-sm btn-outline-secondary">
+
+                                    Edit
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.DesignationId"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Delete this designation?')">
+
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="5"
+                            class="text-center p-4">
+
+                            No Designations Found
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

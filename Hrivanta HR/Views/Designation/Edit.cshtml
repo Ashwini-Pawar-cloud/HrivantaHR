@@ -1,0 +1,99 @@
+﻿@model HrivantaHR.Models.Designation.DesignationModel
+
+@{
+    ViewData["Title"] = "Add Designation";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-secondary text-white">
+
+        <h3>Add New Designation</h3>
+
+        <small>Create employee designation</small>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Add" method="post">
+
+            <div class="row">
+
+                <div class="col-lg-6 mb-4">
+
+                    <label asp-for="DesignationCode" class="form-label"></label>
+
+                    <input asp-for="DesignationCode"
+                           class="form-control"
+                           placeholder="DES001" />
+
+                </div>
+
+                <div class="col-lg-6 mb-4">
+
+                    <label asp-for="DesignationName" class="form-label"></label>
+
+                    <input asp-for="DesignationName"
+                           class="form-control"
+                           placeholder="Software Engineer" />
+
+                </div>
+
+                <div class="col-12 mb-4">
+
+                    <label asp-for="Description" class="form-label"></label>
+
+                    <textarea asp-for="Description"
+                              rows="3"
+                              class="form-control"
+                              placeholder="Enter description"></textarea>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="form-check">
+
+                        <input asp-for="IsActive"
+                               class="form-check-input" />
+
+                        <label asp-for="IsActive"
+                               class="form-check-label">
+
+                            Active Designation
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="text-end">
+
+                <a asp-action="Index"
+                   class="btn btn-cancel">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-save">
+
+                    Save Designation
+
+                </button>
+
+            </div>
+            <input asp-for="DesignationId" type="hidden" />
+
+        </form>
+
+    </div>
+
+</div>
